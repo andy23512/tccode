@@ -11,7 +11,14 @@ export interface TcclError {
   endLineNumber: number;
   endColumn: number;
   message: string;
+  /**
+   * Identifies the kind of error. The main thread turns a known code into a
+   * message in the UI language; `message` (English) is used for the rest, such
+   * as syntax errors from ANTLR.
+   */
   code: string;
+  /** Values for the message of this `code`. */
+  params?: Record<string, string>;
   severity: 'warning' | 'error';
 }
 

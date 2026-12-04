@@ -3,9 +3,16 @@ import type { editor, Uri } from 'monaco-editor';
 import * as monaco from 'monaco-editor';
 import { TcclError } from '../language-service/tccl-error-listener';
 import { TcclValidateOptions } from '../language-service/tccl-validate-option';
+import { LanguageService } from '../service/language.service';
 import { SettingStore } from '../store/setting.store';
 import { TCCL_LANGUAGE_ID } from './tccl-config';
 import { TcclWorkerAccessorService } from './tccl-worker-accessor.service';
+
+/** Message keys of the errors the language service reports by code. */
+const ERROR_MESSAGE_KEYS: Record<string, string> = {
+  DUPLICATED_CHORD_INPUT: 'diagnostics.duplicatedChordInput',
+  BPMF_CHORD_CONFLICT: 'diagnostics.bopomofoChordConflict',
+};
 
 @Injectable({ providedIn: 'root' })
 export class TcclDiagnosticsAdapterService {
@@ -13,6 +20,7 @@ export class TcclDiagnosticsAdapterService {
     TcclWorkerAccessorService,
   );
   private readonly settingStore = inject(SettingStore);
+  private readonly languageService = inject(LanguageService);
 
   get options(): TcclValidateOptions {
     return {
@@ -36,6 +44,8 @@ export class TcclDiagnosticsAdapterService {
 
     effect(() => {
       const options = this.options;
+      // The markers' texts are in the UI language, so redo them when it changes.
+      this.languageService.loadedLanguage();
       monaco.editor
         .getModels()
         .forEach((model: editor.IModel) => this.validate(model.uri, options));
@@ -57,18 +67,23 @@ export class TcclDiagnosticsAdapterService {
       monaco.editor.setModelMarkers(
         model,
         TCCL_LANGUAGE_ID,
-        errorMarkers.map(toDiagnostics),
+        errorMarkers.map((e) => this.toDiagnostics(e)),
       );
     }
   }
-}
 
-function toDiagnostics(error: TcclError): editor.IMarkerData {
-  return {
-    ...error,
-    severity:
-      error.severity === 'error'
-        ? monaco.MarkerSeverity.Error
-        : monaco.MarkerSeverity.Warning,
-  };
+  private toDiagnostics(error: TcclError): editor.IMarkerData {
+    const messageKey = ERROR_MESSAGE_KEYS[error.code];
+    const { params, ...rest } = error;
+    return {
+      ...rest,
+      message: messageKey
+        ? this.languageService.translate(messageKey, params)
+        : error.message,
+      severity:
+        error.severity === 'error'
+          ? monaco.MarkerSeverity.Error
+          : monaco.MarkerSeverity.Warning,
+    };
+  }
 }

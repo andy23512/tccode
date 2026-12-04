@@ -1,10 +1,7 @@
-<h2 mat-dialog-title>Information</h2>
+<h2 mat-dialog-title>{{ 'information.title' | translate }}</h2>
 <mat-dialog-content class="!text-base">
   <p>
-    This website, TanChord Code (TC Code in short), is an unofficial,
-    experimental editor that allows you to edit the chord library of your
-    CharaChorder device, similar to editing code in a code editor. The source
-    code can be accessed here:
+    {{ 'information.intro.before' | translate }}
     <a
       class="underline"
       href="https://github.com/andy23512/tccode"
@@ -13,101 +10,77 @@
       >https://github.com/andy23512/tccode</a
     >.
   </p>
-  <h2 class="pb-2 pt-5 text-xl font-bold">TCCL Language</h2>
+  <h2 class="pb-2 pt-5 text-xl font-bold">
+    {{ 'information.language.title' | translate }}
+  </h2>
   <p>
-    This editor allows you to describe the chord library with a format similar
-    to the
+    {{ 'information.language.before' | translate }}
     <a
       class="underline"
       href="https://docs.charachorder.com/Chords.html#chord-notation"
       target="_blank"
       rel="noopener"
-      >chord notation</a
+      >{{ 'information.language.notationLink' | translate }}</a
     >
-    described in the CharaChorder official document. I call this language
-    TanChord Code Library language, TCCL in short. There is a
+    {{ 'information.language.middle' | translate }}
     <a
       class="underline"
-      href="https://andy23512.github.io/blog/tanchord-code-library-tccl-language-reference/"
+      [href]="'information.language.referenceUrl' | translate"
       target="_blank"
       rel="noopener"
     >
-      language reference in my blog</a
+      {{ 'information.language.referenceLink' | translate }}</a
     >
-    if you want to learn the language syntax.
+    {{ 'information.language.after' | translate }}
   </p>
-  <h2 class="pb-2 pt-5 text-xl font-bold">Main Procedure</h2>
-  <p>
-    The main procedure in this editor is composed of three parts, loading,
-    editing and saving chords.
-  </p>
+  <h2 class="pb-2 pt-5 text-xl font-bold">
+    {{ 'information.procedure.title' | translate }}
+  </h2>
+  <p>{{ 'information.procedure.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg font-bold text-primary flex items-center gap-1">
     <mat-icon>{{ 'forms_add_on' | iconGuard }}</mat-icon>
-    Loading Chords
+    {{ 'information.loading.title' | translate }}
   </h3>
-  <p>
-    You can load your existing chord library from a device, a JSON backup file
-    from the official device manager, a TCCL or TXT file in TCCL format, or a
-    built-in sample. The loaded chord library would be added to the end of the
-    editor content.
-  </p>
+  <p>{{ 'information.loading.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg font-bold text-primary flex items-center gap-1">
     <mat-icon>{{ 'edit' | iconGuard }}</mat-icon>
-    Editing Chords
+    {{ 'information.editing.title' | translate }}
   </h3>
-  <p>
-    In the main area of this editor, you can edit the chord library. There are
-    some built-in checkers for duplicated chords and syntax errors, similar to
-    error checkers in some code editors.
-  </p>
+  <p>{{ 'information.editing.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg font-bold text-primary flex items-center gap-1">
     <mat-icon>{{ 'save' | iconGuard }}</mat-icon>
-    Saving Chords
+    {{ 'information.saving.title' | translate }}
   </h3>
-  <p>
-    After you finish your edits, you can save the chord library to a device or a
-    TCCL file.
-  </p>
-  <h2 class="pb-2 pt-5 text-xl font-bold">Side Features</h2>
+  <p>{{ 'information.saving.description' | translate }}</p>
+  <h2 class="pb-2 pt-5 text-xl font-bold">
+    {{ 'information.side.title' | translate }}
+  </h2>
   <h3 class="pb-2 text-lg flex items-center gap-1">
     <mat-icon>{{ 'lock' | iconGuard }}</mat-icon>
-    Editor Lock
+    {{ 'information.lock.title' | translate }}
   </h3>
-  <p>
-    Make the editor read-only. It's for when you only want to navigate the chord
-    library without making changes.
-  </p>
+  <p>{{ 'information.lock.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg flex items-center gap-1">
     <mat-icon>{{ 'settings' | iconGuard }}</mat-icon>
-    Settings
+    {{ 'information.settings.title' | translate }}
   </h3>
-  <p>
-    Tweak some settings of this tool, such as the welcome dialog, auto connect,
-    editor key bindings (classic / emacs / vim), and Bopomofo chord conflict
-    detection.
-  </p>
+  <p>{{ 'information.settings.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg flex items-center gap-1">
     <mat-icon>{{ 'article' | iconGuard }}</mat-icon>
-    Serial Log
+    {{ 'information.serialLog.title' | translate }}
   </h3>
-  <p>
-    The logging for the Web serial input and output. It's mainly for debugging
-    serial commands.
-  </p>
+  <p>{{ 'information.serialLog.description' | translate }}</p>
   <h3 class="pb-2 pt-6 text-lg flex items-center gap-1">
     <mat-icon>{{ 'account_tree' | iconGuard }}</mat-icon>
-    Abstract Syntax Tree
+    {{ 'information.ast.title' | translate }}
   </h3>
-  <p>
-    The abstract syntax tree of the content in the editor. It's mainly for
-    debugging the TCCL grammar, lexer, and parser.
-  </p>
-  <h2 class="pb-2 pt-8 text-xl font-bold">Disclaimers</h2>
+  <p>{{ 'information.ast.description' | translate }}</p>
+  <h2 class="pb-2 pt-8 text-xl font-bold">
+    {{ 'information.disclaimers.title' | translate }}
+  </h2>
   <ol class="list-inside list-decimal">
     <li>
-      This site is not affiliated, associated, authorized, endorsed by, or in
-      any way officially connected with CharaChorder. The official websites can
-      be found at
+      {{ 'information.disclaimers.affiliation.before' | translate }}
       <a
         class="underline"
         href="https://www.charachorder.com/"
@@ -117,8 +90,7 @@
       >.
     </li>
     <li>
-      Your chord library and settings in this tool are kept and stored locally
-      in the
+      {{ 'information.disclaimers.storage.before' | translate }}
       <a
         class="underline"
         href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
@@ -126,11 +98,10 @@
         rel="noopener"
         >localStorage</a
       >
-      of your browser. They are not transmitted to any other place via this
-      tool.
+      {{ 'information.disclaimers.storage.after' | translate }}
     </li>
   </ol>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button matButton mat-dialog-close>Close</button>
+  <button matButton mat-dialog-close>{{ 'common.close' | translate }}</button>
 </mat-dialog-actions>

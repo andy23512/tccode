@@ -6,24 +6,24 @@
 <app-lock-button></app-lock-button>
 <div class="flex-1"></div>
 <app-toolbar-button
-  tooltip="Settings"
+  [tooltip]="'toolbar.settings' | translate"
   icon="settings"
   (buttonClick)="openSettingsDialog()"
 ></app-toolbar-button>
 <app-toolbar-button
-  tooltip="Information"
+  [tooltip]="'toolbar.information' | translate"
   icon="info"
   (buttonClick)="openInformationDialog()"
 ></app-toolbar-button>
 @if (isWebSerialApiSupported) {
   <app-toolbar-button
-    tooltip="Serial log"
+    [tooltip]="'toolbar.serialLog' | translate"
     icon="article"
     (buttonClick)="openSerialLogDialog()"
   ></app-toolbar-button>
 }
 <app-toolbar-button
-  tooltip="Abstract Syntax Tree"
+  [tooltip]="'toolbar.abstractSyntaxTree' | translate"
   icon="account_tree"
   (buttonClick)="openAbstractSyntaxTreeDialog()"
 ></app-toolbar-button>

@@ -1,3 +1,5 @@
+import { LanguageService } from '../../service/language.service';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -91,6 +93,7 @@ function convertChordDiffItemsToStringItems(
   templateUrl: 'save-to-device-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    TranslatePipe,
     MatDialogModule,
     MatButtonModule,
     MatStepperModule,
@@ -106,6 +109,7 @@ export class SaveToDeviceDialogComponent implements OnInit, OnDestroy {
   private chordLoaderService = inject(ChordLoaderService);
   private serialService = inject(SerialService);
   private matSnackBar = inject(MatSnackBar);
+  private languageService = inject(LanguageService);
   private matDialogRef =
     inject<MatDialogRef<SaveToDeviceDialogComponent>>(MatDialogRef);
 
@@ -131,7 +135,9 @@ export class SaveToDeviceDialogComponent implements OnInit, OnDestroy {
     const content = this.editorStore.content();
     const keyboardLayout = this.keyboardLayout();
     if (!keyboardLayout) {
-      this.matSnackBar.open('No keyboard layout is selected.');
+      this.matSnackBar.open(
+        this.languageService.translate('message.noKeyboardLayout'),
+      );
       this.matDialogRef.close();
       return;
     }
@@ -147,7 +153,9 @@ export class SaveToDeviceDialogComponent implements OnInit, OnDestroy {
         });
     } catch (e) {
       console.error(e);
-      this.matSnackBar.open('Failed to communicate with the device.');
+      this.matSnackBar.open(
+        this.languageService.translate('message.deviceCommunicationFailed'),
+      );
       this.matDialogRef.close();
       return;
     }
@@ -267,13 +275,17 @@ export class SaveToDeviceDialogComponent implements OnInit, OnDestroy {
     this.serialService.batchSend(serialCommands).subscribe({
       next: ({ complete }) => {
         if (complete) {
-          this.matSnackBar.open('Chords are successfully saved to device.');
+          this.matSnackBar.open(
+            this.languageService.translate('message.savedToDevice'),
+          );
           this.matDialogRef.close();
         }
       },
       error: (e) => {
         console.error(e);
-        this.matSnackBar.open('Failed to save chords to the device.');
+        this.matSnackBar.open(
+          this.languageService.translate('message.saveToDeviceFailed'),
+        );
       },
     });
   }

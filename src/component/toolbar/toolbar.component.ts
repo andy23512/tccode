@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -15,6 +16,7 @@ import { ToolbarButtonComponent } from '../toolbar-button/toolbar-button.compone
 
 @Component({
   imports: [
+    TranslatePipe,
     LoadButtonComponent,
     LogoComponent,
     MatButtonModule,

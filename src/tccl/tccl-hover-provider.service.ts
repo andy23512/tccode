@@ -1,11 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import type { editor, languages, Position } from 'monaco-editor';
 import { ACTIONS, ActionType } from 'tangent-cc-lib';
+import { LanguageService } from '../service/language.service';
 import { TcclTokensProviderService } from './tccl-tokens-provider.service';
 
 @Injectable({ providedIn: 'root' })
 export class TcclHoverProvider implements languages.HoverProvider {
   public tokensProvider = inject(TcclTokensProviderService);
+  private languageService = inject(LanguageService);
 
   provideHover(
     model: editor.ITextModel,
@@ -48,7 +50,7 @@ export class TcclHoverProvider implements languages.HoverProvider {
           return {
             contents: [
               {
-                value: `**Action Code ${match[1]}${header ? `: ${header}` : ''}**${description}`,
+                value: `**${this.languageService.translate('hover.actionCode', { code: match[1] })}${header ? `: ${header}` : ''}**${description}`,
               },
             ],
             range: {

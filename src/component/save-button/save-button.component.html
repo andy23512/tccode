@@ -1,14 +1,12 @@
 <app-toolbar-button
-  tooltip="Save"
+  [tooltip]="'toolbar.save' | translate"
   icon="save"
   [menu]="saveMenu"
 ></app-toolbar-button>
 <mat-menu #saveMenu="matMenu" xPosition="after">
   <div
     [matTooltip]="
-      hasEditorError()
-        ? 'Error(s) detected in the editor. They should be fixed before saving to device.'
-        : null
+      hasEditorError() ? ('save.errorBlocksSave' | translate) : null
     "
   >
     <button
@@ -18,11 +16,11 @@
       disabledInteractive
     >
       <mat-icon>{{ 'developer_board' | iconGuard }}</mat-icon>
-      <span>Save to device</span>
+      <span>{{ 'save.toDevice' | translate }}</span>
     </button>
   </div>
   <button mat-menu-item (click)="saveAsTcclFile()">
     <mat-icon>{{ 'draft' | iconGuard }}</mat-icon>
-    <span>Save as TCCL file</span>
+    <span>{{ 'save.asTcclFile' | translate }}</span>
   </button>
 </mat-menu>

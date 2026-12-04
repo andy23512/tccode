@@ -1,0 +1,147 @@
+{
+  "common": {
+    "close": "關閉",
+    "cancel": "取消",
+    "save": "儲存",
+    "start": "開始"
+  },
+  "toolbar": {
+    "settings": "設定",
+    "information": "資訊",
+    "serialLog": "序列埠日誌",
+    "abstractSyntaxTree": "抽象語法樹",
+    "load": "載入",
+    "save": "儲存",
+    "lock": "鎖定編輯器（唯讀）",
+    "unlock": "解除編輯器鎖定"
+  },
+  "load": {
+    "fromDevice": "從裝置載入",
+    "fromFile": "從檔案載入",
+    "sample": "載入範例 {{index}}",
+    "fileInputAria": "用來選擇要載入這個編輯器的和弦庫檔案的檔案輸入"
+  },
+  "save": {
+    "toDevice": "儲存到裝置",
+    "asTcclFile": "儲存為 TCCL 檔案",
+    "errorBlocksSave": "編輯器中偵測到錯誤，儲存到裝置前應該先修正。"
+  },
+  "editor": {
+    "dropHint": "將這個檔案載入編輯器"
+  },
+  "welcome": {
+    "title": "歡迎使用 TanChord Code！",
+    "intro": "TanChord Code（簡稱 TC Code）是一個非官方的實驗性編輯器，讓你可以像在程式碼編輯器中編輯程式碼一樣，編輯 CharaChorder 裝置的和弦庫。",
+    "backup": "為了避免資料遺失，建議每次使用這個工具之前，先用官方的 CharaChorder 裝置管理工具備份你的資料。",
+    "showAtStart": "啟動時顯示這個對話框"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "語言",
+    "welcomeDialog": "歡迎對話框",
+    "showWelcomeAtStart": "啟動時顯示歡迎對話框",
+    "autoConnect": "自動連線",
+    "autoConnectDescription": "儲存到裝置或從裝置載入時，如果只偵測到一個支援的裝置，就自動連線到該裝置",
+    "keyBindings": "按鍵綁定",
+    "chordConflictDetection": "和弦衝突偵測",
+    "detectBopomofoConflicts": "偵測與注音和弦的衝突（在 TanChord 36 V2 佈局上）"
+  },
+  "saveDevice": {
+    "title": "儲存到裝置",
+    "confirm": "儲存之前請先確認要套用的變更，並確定你已經用官方的裝置管理工具備份了你的和弦。",
+    "added": "將新增的和弦",
+    "updated": "將更新的和弦",
+    "removed": "將移除的和弦",
+    "nothingToSave": "沒有需要儲存的內容。編輯器中的和弦庫和裝置中的相同。"
+  },
+  "abstractSyntaxTree": {
+    "title": "抽象語法樹"
+  },
+  "serialLog": {
+    "title": "序列埠日誌"
+  },
+  "message": {
+    "noKeyboardLayout": "沒有選擇鍵盤佈局。",
+    "deviceCommunicationFailed": "與裝置通訊失敗。",
+    "loadFromDeviceNoLayout": "從裝置載入和弦失敗。沒有選擇鍵盤佈局。",
+    "deviceHasNoChords": "裝置中沒有和弦。",
+    "loadedFromDevice": "已成功從裝置載入和弦。",
+    "fileEmpty": "檔案是空的。",
+    "jsonNoChordList": "從 JSON 載入和弦失敗。檔案中沒有和弦清單。",
+    "jsonInvalid": "從 JSON 載入和弦失敗。這個檔案不是有效的和弦備份。",
+    "jsonNoLayout": "從 JSON 載入和弦失敗。沒有選擇鍵盤佈局。",
+    "jsonNoChords": "JSON 檔案中沒有和弦。",
+    "loadedFromJson": "已成功從 JSON 載入和弦。",
+    "loadedFromFile": "已成功從檔案載入和弦。",
+    "loadedSample": "已成功載入範例和弦。",
+    "savedToDevice": "已成功將和弦儲存到裝置。",
+    "saveToDeviceFailed": "將和弦儲存到裝置失敗。"
+  },
+  "diagnostics": {
+    "duplicatedChordInput": "偵測到多個和弦輸入路徑相同的和弦。",
+    "bopomofoChordConflict": "這個和弦與注音和弦「{{chord}}」衝突。"
+  },
+  "hover": {
+    "actionCode": "操作代碼 {{code}}"
+  },
+  "information": {
+    "title": "資訊",
+    "intro": {
+      "before": "這個網站 TanChord Code（簡稱 TC Code）是一個非官方的實驗性編輯器，讓你可以像在程式碼編輯器中編輯程式碼一樣，編輯 CharaChorder 裝置的和弦庫。原始碼可以在這裡取得："
+    },
+    "language": {
+      "title": "TCCL 語言",
+      "before": "這個編輯器讓你可以用類似 CharaChorder 官方文件中所述",
+      "notationLink": "和弦記法",
+      "middle": "的格式來描述和弦庫。我把這個語言稱為 TanChord Code Library 語言，簡稱 TCCL。如果你想學習這個語言的語法，我的部落格中有一篇",
+      "referenceLink": "語言參考文件",
+      "after": "。",
+      "referenceUrl": "https://andy23512.github.io/blog-zh-tw/tanchord-code-library-tccl-%E8%AA%9E%E8%A8%80%E5%8F%83%E8%80%83%E6%96%87%E4%BB%B6/"
+    },
+    "procedure": {
+      "title": "主要流程",
+      "description": "這個編輯器的主要流程由三個部分組成：載入、編輯與儲存和弦。"
+    },
+    "loading": {
+      "title": "載入和弦",
+      "description": "你可以從裝置、官方裝置管理工具的 JSON 備份檔、TCCL 格式的 TCCL 或 TXT 檔案，或內建的範例，載入現有的和弦庫。載入的和弦庫會加到編輯器內容的最後面。"
+    },
+    "editing": {
+      "title": "編輯和弦",
+      "description": "在這個編輯器的主要區域中，你可以編輯和弦庫。編輯器內建了檢查重複和弦與語法錯誤的檢查器，就像一些程式碼編輯器中的錯誤檢查器。"
+    },
+    "saving": {
+      "title": "儲存和弦",
+      "description": "編輯完成後，你可以將和弦庫儲存到裝置或 TCCL 檔案。"
+    },
+    "side": {
+      "title": "附加功能"
+    },
+    "lock": {
+      "title": "編輯器鎖定",
+      "description": "讓編輯器變成唯讀。適合只想瀏覽和弦庫、不想做任何變更的時候。"
+    },
+    "settings": {
+      "title": "設定",
+      "description": "調整這個工具的一些設定，例如歡迎對話框、自動連線、編輯器的按鍵綁定（classic / emacs / vim），以及注音和弦衝突偵測。"
+    },
+    "serialLog": {
+      "title": "序列埠日誌",
+      "description": "記錄 Web 序列埠的輸入與輸出，主要用來除錯序列埠指令。"
+    },
+    "ast": {
+      "title": "抽象語法樹",
+      "description": "編輯器中內容的抽象語法樹，主要用來除錯 TCCL 的文法、詞法分析器與語法分析器。"
+    },
+    "disclaimers": {
+      "title": "免責聲明",
+      "affiliation": {
+        "before": "本網站與 CharaChorder 沒有隸屬、關聯、授權、背書，或任何官方上的連結。官方網站在這裡："
+      },
+      "storage": {
+        "before": "你在這個工具中的和弦庫與設定，都只保存在瀏覽器的 ",
+        "after": " 中。這個工具不會把它們傳送到任何其他地方。"
+      }
+    }
+  }
+}

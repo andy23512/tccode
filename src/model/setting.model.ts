@@ -1,3 +1,5 @@
+import { UiLanguage } from './language.model';
+
 export enum KeyBindings {
   Classic = 'Classic',
   Vim = 'Vim',
@@ -10,4 +12,6 @@ export interface Setting {
   detectConflictsWithBopomofoChords: boolean;
   autoConnectToDevice: boolean;
   editorLocked: boolean;
+  /** `null` follows the browser's language. */
+  uiLanguage: UiLanguage | null;
 }

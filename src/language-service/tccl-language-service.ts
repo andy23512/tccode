@@ -149,6 +149,7 @@ function checkSemanticRules(
               startLineNumber: chordInfo.lineNumber,
               endLineNumber: chordInfo.lineNumber,
               message: `This chord conflicts with Bopomofo chord 「${bopomofoChordOutput}」.`,
+              params: { chord: String(bopomofoChordOutput) },
               severity: 'warning',
             }));
         }),

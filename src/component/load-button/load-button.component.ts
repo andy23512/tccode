@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,6 +19,7 @@ import { SettingStore } from '../../store/setting.store';
   templateUrl: 'load-button.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    TranslatePipe,
     IconGuardPipe,
     MatIconModule,
     MatMenuModule,

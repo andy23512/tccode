@@ -1,26 +1,35 @@
-<h2 mat-dialog-title>Settings</h2>
+<h2 mat-dialog-title>{{ 'settings.title' | translate }}</h2>
 <mat-dialog-content class="!text-base !flex flex-col gap-3">
   <div class="flex flex-col gap-2">
-    <mat-label>Welcome Dialog</mat-label>
+    <mat-label>{{ 'settings.language' | translate }}</mat-label>
+    <mat-form-field>
+      <mat-select [value]="uiLanguage()" (valueChange)="setUiLanguage($event)">
+        @for (option of uiLanguageOptions; track option.value) {
+          <mat-option [value]="option.value">{{ option.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="flex flex-col gap-2">
+    <mat-label>{{ 'settings.welcomeDialog' | translate }}</mat-label>
     <mat-checkbox
       [color]="'primary'"
       [checked]="showWelcomeDialogWhenStart()"
       (change)="setShowWelcomeDialogWhenStart($event.checked)"
-      >Show the welcome dialog when start</mat-checkbox
+      >{{ 'settings.showWelcomeAtStart' | translate }}</mat-checkbox
     >
   </div>
   <div class="flex flex-col gap-2">
-    <mat-label>Auto Connect</mat-label>
+    <mat-label>{{ 'settings.autoConnect' | translate }}</mat-label>
     <mat-checkbox
       [color]="'primary'"
       [checked]="autoConnectToDevice()"
       (change)="setAutoConnectToDevice($event.checked)"
-      >Auto connect to device when you save to or load from device if there is
-      only one supported device detected</mat-checkbox
+      >{{ 'settings.autoConnectDescription' | translate }}</mat-checkbox
     >
   </div>
   <div class="flex flex-col gap-2">
-    <mat-label>Key bindings</mat-label>
+    <mat-label>{{ 'settings.keyBindings' | translate }}</mat-label>
     <mat-form-field>
       <mat-select
         [value]="keyBindings()"
@@ -33,16 +42,16 @@
     </mat-form-field>
   </div>
   <div class="flex flex-col gap-2">
-    <mat-label>Chord Conflict Detection</mat-label>
+    <mat-label>{{ 'settings.chordConflictDetection' | translate }}</mat-label>
     <mat-checkbox
       [color]="'primary'"
       [checked]="detectConflictsWithBopomofoChords()"
       (change)="setDetectConflictsWithBopomofoChords($event.checked)"
     >
-      Detect conflicts with Bopomofo chords (on TanChord 36 V2 layout)
+      {{ 'settings.detectBopomofoConflicts' | translate }}
     </mat-checkbox>
   </div>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button matButton mat-dialog-close>Close</button>
+  <button matButton mat-dialog-close>{{ 'common.close' | translate }}</button>
 </mat-dialog-actions>

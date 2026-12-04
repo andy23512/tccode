@@ -21,8 +21,13 @@ describe('SettingsDialogComponent', () => {
     if (!host) throw new Error(`no checkbox labelled ${label}`);
     return host.querySelector('input') as HTMLInputElement;
   };
-  const select = () =>
-    fixture.debugElement.query(By.directive(MatSelect)).componentInstance as MatSelect;
+  const selects = () =>
+    fixture.debugElement
+      .queryAll(By.directive(MatSelect))
+      .map((d) => d.componentInstance as MatSelect);
+  // The language comes first, then the key bindings.
+  const languageSelect = () => selects()[0];
+  const select = () => selects()[1];
 
   const WELCOME = 'Show the welcome dialog when start';
   const AUTO = 'Auto connect to device when you save to or load from device';
@@ -38,6 +43,26 @@ describe('SettingsDialogComponent', () => {
     store = TestBed.inject(SettingStore);
     fixture = TestBed.createComponent(SettingsDialogComponent);
     fixture.detectChanges();
+  });
+
+  it('offers the three languages by their own names, following the browser by default', () => {
+    expect(languageSelect().options.map((o) => o.viewValue)).toEqual([
+      'English',
+      '繁體中文',
+      '日本語',
+    ]);
+    expect(languageSelect().value).toBe('en');
+  });
+
+  it('stores the chosen language and switches the dialog to it', () => {
+    languageSelect()
+      .options.find((o) => o.viewValue === '日本語')
+      ?.select();
+    fixture.detectChanges();
+    expect(store.uiLanguage()).toBe('ja');
+    expect(fixture.nativeElement.querySelector('h2')?.textContent?.trim()).toBe(
+      '設定',
+    );
   });
 
   it('has the title Settings and three checkboxes', () => {

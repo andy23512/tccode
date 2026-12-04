@@ -11,6 +11,7 @@ const INITIAL_SETTING: Setting = {
   detectConflictsWithBopomofoChords: false,
   autoConnectToDevice: false,
   editorLocked: false,
+  uiLanguage: null,
 };
 
 export const SettingStore = signalStore(

@@ -105,6 +105,7 @@ describe('TcclLanguageService.validate', () => {
           code: 'BPMF_CHORD_CONFLICT',
           severity: 'warning',
           message: 'This chord conflicts with Bopomofo chord 「ㄅㄧ」.',
+          params: { chord: 'ㄅㄧ' },
           startLineNumber: 1,
           endLineNumber: 1,
           startColumn: 1,

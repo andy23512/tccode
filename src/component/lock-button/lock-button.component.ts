@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, inject } from '@angular/core';
 import { SettingStore } from '../../store/setting.store';
 import { ToolbarButtonComponent } from '../toolbar-button/toolbar-button.component';
@@ -5,7 +6,7 @@ import { ToolbarButtonComponent } from '../toolbar-button/toolbar-button.compone
 @Component({
   selector: 'app-lock-button',
   templateUrl: 'lock-button.component.html',
-  imports: [ToolbarButtonComponent],
+  imports: [TranslatePipe, ToolbarButtonComponent],
 })
 export class LockButtonComponent {
   private settingStore = inject(SettingStore);

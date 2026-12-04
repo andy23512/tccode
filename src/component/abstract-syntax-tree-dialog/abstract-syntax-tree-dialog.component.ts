@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,6 +23,7 @@ import { EditorStore } from '../../store/editor.store';
 
 @Component({
   imports: [
+    TranslatePipe,
     MatDialogModule,
     MatButtonModule,
     MatTreeModule,

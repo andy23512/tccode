@@ -1,18 +1,17 @@
-<h2 mat-dialog-title>Save to Device</h2>
+<h2 mat-dialog-title>{{ 'saveDevice.title' | translate }}</h2>
 <mat-dialog-content class="!flex flex-col gap-3 !overflow-hidden">
   @if (loading()) {
     <mat-progress-bar mode="indeterminate"></mat-progress-bar>
   } @else if (hasChange()) {
     <div class="flex-none text-xl">
-      Please confirm the changes to apply before saving, and make sure you have
-      backed up your chords with the official device manager.
+      {{ 'saveDevice.confirm' | translate }}
     </div>
     <mat-tab-group class="flex-1 flex overflow-hidden">
       @if (addedChordsForDisplay().length > 0) {
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>{{ 'add' | iconGuard }}</mat-icon>
-            Chord(s) to be added
+            {{ 'saveDevice.added' | translate }}
           </ng-template>
           <div class="flex-1 min-h-0 overflow-auto font-code text-lg">
             @for (chord of addedChordsForDisplay(); track $index) {
@@ -25,7 +24,7 @@
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>{{ 'edit' | iconGuard }}</mat-icon>
-            Chord(s) to be updated
+            {{ 'saveDevice.updated' | translate }}
           </ng-template>
           <div class="flex-1 min-h-0 overflow-auto font-code text-lg">
             @for (chord of updatedChordsForDisplay(); track $index) {
@@ -45,7 +44,7 @@
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>{{ 'remove' | iconGuard }}</mat-icon>
-            Chord(s) to be removed
+            {{ 'saveDevice.removed' | translate }}
           </ng-template>
           <div class="flex-1 min-h-0 overflow-auto font-code text-lg">
             @for (chord of removedChordsForDisplay(); track $index) {
@@ -57,18 +56,17 @@
     </mat-tab-group>
   } @else {
     <div class="flex-none text-xl">
-      Nothing to save. The chord library in the editor is the same as the one in
-      the device.
+      {{ 'saveDevice.nothingToSave' | translate }}
     </div>
   }
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button matButton matDialogClose>Cancel</button>
+  <button matButton matDialogClose>{{ 'common.cancel' | translate }}</button>
   <button
     matButton
     (click)="saveChordsToDevice()"
     [disabled]="loading() || !hasChange()"
   >
-    Save
+    {{ 'common.save' | translate }}
   </button>
 </mat-dialog-actions>

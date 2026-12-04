@@ -1,0 +1,147 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "start": "Start"
+  },
+  "toolbar": {
+    "settings": "Settings",
+    "information": "Information",
+    "serialLog": "Serial log",
+    "abstractSyntaxTree": "Abstract Syntax Tree",
+    "load": "Load",
+    "save": "Save",
+    "lock": "Lock the editor (Read-only)",
+    "unlock": "Unlock the editor"
+  },
+  "load": {
+    "fromDevice": "Load from device",
+    "fromFile": "Load from file",
+    "sample": "Load sample {{index}}",
+    "fileInputAria": "file input for selecting a chord library file to load into this editor"
+  },
+  "save": {
+    "toDevice": "Save to device",
+    "asTcclFile": "Save as TCCL file",
+    "errorBlocksSave": "Error(s) detected in the editor. They should be fixed before saving to device."
+  },
+  "editor": {
+    "dropHint": "Load this file into editor"
+  },
+  "welcome": {
+    "title": "Welcome to TanChord Code!",
+    "intro": "TanChord Code (TC Code in short) is an unofficial, experimental editor that allows you to edit the chord library of your CharaChorder device, similar to editing code in a code editor.",
+    "backup": "To prevent data loss, it is recommended to back up your data using the official CharaChorder Device Manager before each use of this tool.",
+    "showAtStart": "Show this dialog when start"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "welcomeDialog": "Welcome Dialog",
+    "showWelcomeAtStart": "Show the welcome dialog when start",
+    "autoConnect": "Auto Connect",
+    "autoConnectDescription": "Auto connect to device when you save to or load from device if there is only one supported device detected",
+    "keyBindings": "Key bindings",
+    "chordConflictDetection": "Chord Conflict Detection",
+    "detectBopomofoConflicts": "Detect conflicts with Bopomofo chords (on TanChord 36 V2 layout)"
+  },
+  "saveDevice": {
+    "title": "Save to Device",
+    "confirm": "Please confirm the changes to apply before saving, and make sure you have backed up your chords with the official device manager.",
+    "added": "Chord(s) to be added",
+    "updated": "Chord(s) to be updated",
+    "removed": "Chord(s) to be removed",
+    "nothingToSave": "Nothing to save. The chord library in the editor is the same as the one in the device."
+  },
+  "abstractSyntaxTree": {
+    "title": "Abstract Syntax Tree"
+  },
+  "serialLog": {
+    "title": "Serial Log"
+  },
+  "message": {
+    "noKeyboardLayout": "No keyboard layout is selected.",
+    "deviceCommunicationFailed": "Failed to communicate with the device.",
+    "loadFromDeviceNoLayout": "Failed to load chords from the device. No keyboard layout is selected.",
+    "deviceHasNoChords": "The device has no chords.",
+    "loadedFromDevice": "Chords are successfully loaded from device.",
+    "fileEmpty": "The file is empty.",
+    "jsonNoChordList": "Failed to load chords from JSON. The file has no chord list.",
+    "jsonInvalid": "Failed to load chords from JSON. The file is not a valid chord backup.",
+    "jsonNoLayout": "Failed to load chords from JSON. No keyboard layout is selected.",
+    "jsonNoChords": "The JSON file contains no chords.",
+    "loadedFromJson": "Chords are successfully loaded from JSON.",
+    "loadedFromFile": "Chords are successfully loaded from file.",
+    "loadedSample": "Sample chords are successfully loaded.",
+    "savedToDevice": "Chords are successfully saved to device.",
+    "saveToDeviceFailed": "Failed to save chords to the device."
+  },
+  "diagnostics": {
+    "duplicatedChordInput": "Multiple chords with same chord input path are detected.",
+    "bopomofoChordConflict": "This chord conflicts with Bopomofo chord 「{{chord}}」."
+  },
+  "hover": {
+    "actionCode": "Action Code {{code}}"
+  },
+  "information": {
+    "title": "Information",
+    "intro": {
+      "before": "This website, TanChord Code (TC Code in short), is an unofficial, experimental editor that allows you to edit the chord library of your CharaChorder device, similar to editing code in a code editor. The source code can be accessed here: "
+    },
+    "language": {
+      "title": "TCCL Language",
+      "before": "This editor allows you to describe the chord library with a format similar to the ",
+      "notationLink": "chord notation",
+      "middle": " described in the CharaChorder official document. I call this language TanChord Code Library language, TCCL in short. There is a ",
+      "referenceLink": "language reference in my blog",
+      "after": " if you want to learn the language syntax.",
+      "referenceUrl": "https://andy23512.github.io/blog/tanchord-code-library-tccl-language-reference/"
+    },
+    "procedure": {
+      "title": "Main Procedure",
+      "description": "The main procedure in this editor is composed of three parts, loading, editing and saving chords."
+    },
+    "loading": {
+      "title": "Loading Chords",
+      "description": "You can load your existing chord library from a device, a JSON backup file from the official device manager, a TCCL or TXT file in TCCL format, or a built-in sample. The loaded chord library would be added to the end of the editor content."
+    },
+    "editing": {
+      "title": "Editing Chords",
+      "description": "In the main area of this editor, you can edit the chord library. There are some built-in checkers for duplicated chords and syntax errors, similar to error checkers in some code editors."
+    },
+    "saving": {
+      "title": "Saving Chords",
+      "description": "After you finish your edits, you can save the chord library to a device or a TCCL file."
+    },
+    "side": {
+      "title": "Side Features"
+    },
+    "lock": {
+      "title": "Editor Lock",
+      "description": "Make the editor read-only. It's for when you only want to navigate the chord library without making changes."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Tweak some settings of this tool, such as the welcome dialog, auto connect, editor key bindings (classic / emacs / vim), and Bopomofo chord conflict detection."
+    },
+    "serialLog": {
+      "title": "Serial Log",
+      "description": "The logging for the Web serial input and output. It's mainly for debugging serial commands."
+    },
+    "ast": {
+      "title": "Abstract Syntax Tree",
+      "description": "The abstract syntax tree of the content in the editor. It's mainly for debugging the TCCL grammar, lexer, and parser."
+    },
+    "disclaimers": {
+      "title": "Disclaimers",
+      "affiliation": {
+        "before": "This site is not affiliated, associated, authorized, endorsed by, or in any way officially connected with CharaChorder. The official websites can be found at "
+      },
+      "storage": {
+        "before": "Your chord library and settings in this tool are kept and stored locally in the ",
+        "after": " of your browser. They are not transmitted to any other place via this tool."
+      }
+    }
+  }
+}

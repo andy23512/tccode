@@ -14,6 +14,7 @@ import {
   convertChordsToChordTreeNodes,
   convertChordTreeNodesToTcclFile,
 } from '../util/chord.util';
+import { LanguageService } from './language.service';
 import { SerialService } from './serial.service';
 
 @Injectable({ providedIn: 'root' })
@@ -22,6 +23,7 @@ export class ChordLoaderService {
   private serialService = inject(SerialService);
   private keyboardLayout = inject(KeyboardLayoutStore).selectedEntity;
   private matSnackBar = inject(MatSnackBar);
+  private languageService = inject(LanguageService);
 
   public async loadChordTreeNodesFromDevice(
     { disconnect = true }: { disconnect: boolean } = { disconnect: true },
@@ -51,25 +53,31 @@ export class ChordLoaderService {
       chordTreeNodes = await this.loadChordTreeNodesFromDevice();
     } catch (e) {
       console.error(e);
-      this.matSnackBar.open('Failed to communicate with the device.');
+      this.matSnackBar.open(
+        this.languageService.translate('message.deviceCommunicationFailed'),
+      );
       return;
     }
     const keyboardLayout = this.keyboardLayout();
     if (!keyboardLayout) {
       this.matSnackBar.open(
-        'Failed to load chords from the device. No keyboard layout is selected.',
+        this.languageService.translate('message.loadFromDeviceNoLayout'),
       );
       return;
     }
     if (chordTreeNodes.length === 0) {
-      this.matSnackBar.open('The device has no chords.');
+      this.matSnackBar.open(
+        this.languageService.translate('message.deviceHasNoChords'),
+      );
       return;
     }
     const indent = this.editorStore.indent();
     this.editorStore.appendContent(
       convertChordTreeNodesToTcclFile(chordTreeNodes, keyboardLayout, indent),
     );
-    this.matSnackBar.open('Chords are successfully loaded from device.');
+    this.matSnackBar.open(
+      this.languageService.translate('message.loadedFromDevice'),
+    );
   }
 
   public loadFromFile(file: File) {
@@ -77,7 +85,9 @@ export class ChordLoaderService {
     reader.onload = (e) => {
       const result = e.target?.result as string;
       if (!result) {
-        this.matSnackBar.open('The file is empty.');
+        this.matSnackBar.open(
+          this.languageService.translate('message.fileEmpty'),
+        );
         return;
       }
       if (file.name.endsWith('.json')) {
@@ -96,7 +106,7 @@ export class ChordLoaderService {
       const data = JSON.parse(input);
       if (!data || !data.chords) {
         this.matSnackBar.open(
-          'Failed to load chords from JSON. The file has no chord list.',
+          this.languageService.translate('message.jsonNoChordList'),
         );
         return;
       }
@@ -105,19 +115,21 @@ export class ChordLoaderService {
       );
     } catch {
       this.matSnackBar.open(
-        'Failed to load chords from JSON. The file is not a valid chord backup.',
+        this.languageService.translate('message.jsonInvalid'),
       );
       return;
     }
     const keyboardLayout = this.keyboardLayout();
     if (!keyboardLayout) {
       this.matSnackBar.open(
-        'Failed to load chords from JSON. No keyboard layout is selected.',
+        this.languageService.translate('message.jsonNoLayout'),
       );
       return;
     }
     if (chords.length === 0) {
-      this.matSnackBar.open('The JSON file contains no chords.');
+      this.matSnackBar.open(
+        this.languageService.translate('message.jsonNoChords'),
+      );
       return;
     }
     const chordTreeNodes: ChordTreeNode[] =
@@ -126,17 +138,23 @@ export class ChordLoaderService {
     this.editorStore.appendContent(
       convertChordTreeNodesToTcclFile(chordTreeNodes, keyboardLayout, indent),
     );
-    this.matSnackBar.open('Chords are successfully loaded from JSON.');
+    this.matSnackBar.open(
+      this.languageService.translate('message.loadedFromJson'),
+    );
   }
 
   private loadFromText(input: string) {
     this.editorStore.appendContent(input);
-    this.matSnackBar.open('Chords are successfully loaded from file.');
+    this.matSnackBar.open(
+      this.languageService.translate('message.loadedFromFile'),
+    );
   }
 
   public loadSample(index: keyof typeof SAMPLE_CHORD_LISTS) {
     const chordLibrary = SAMPLE_CHORD_LISTS[index];
     this.editorStore.appendContent(chordLibrary);
-    this.matSnackBar.open('Sample chords are successfully loaded.');
+    this.matSnackBar.open(
+      this.languageService.translate('message.loadedSample'),
+    );
   }
 }

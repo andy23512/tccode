@@ -1,20 +1,17 @@
-<h2 mat-dialog-title>Welcome to TanChord Code!</h2>
+<h2 mat-dialog-title>{{ 'welcome.title' | translate }}</h2>
 <mat-dialog-content class="!text-base">
-  TanChord Code (TC Code in short) is an unofficial, experimental editor that
-  allows you to edit the chord library of your CharaChorder device, similar to
-  editing code in a code editor.
+  {{ 'welcome.intro' | translate }}
   <br />
   <br />
-  To prevent data loss, it is recommended to back up your data using the
-  official CharaChorder Device Manager before each use of this tool.
+  {{ 'welcome.backup' | translate }}
 </mat-dialog-content>
 <mat-dialog-actions>
   <mat-checkbox
     [color]="'primary'"
     [checked]="showWelcomeDialogWhenStart()"
     (change)="setShowWelcomeDialogWhenStart($event.checked)"
-    >Show this dialog when start</mat-checkbox
+    >{{ 'welcome.showAtStart' | translate }}</mat-checkbox
   >
   <div class="flex-1"></div>
-  <button matButton mat-dialog-close>Start</button>
+  <button matButton mat-dialog-close>{{ 'common.start' | translate }}</button>
 </mat-dialog-actions>

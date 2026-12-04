@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,6 +22,7 @@ import { ToolbarButtonComponent } from '../toolbar-button/toolbar-button.compone
   templateUrl: 'save-button.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    TranslatePipe,
     IconGuardPipe,
     MatIconModule,
     MatMenuModule,

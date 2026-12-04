@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Serial Log</h2>
+<h2 mat-dialog-title>{{ 'serialLog.title' | translate }}</h2>
 <mat-dialog-content>
   <ul>
     @for (item of serialLogItems(); track $index) {
@@ -18,5 +18,5 @@
   </ul>
 </mat-dialog-content>
 <mat-dialog-actions>
-  <button matButton mat-dialog-close>Close</button>
+  <button matButton mat-dialog-close>{{ 'common.close' | translate }}</button>
 </mat-dialog-actions>

@@ -1,5 +1,7 @@
 # TanChord Code (TC Code)
 
+English | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md)
+
 [![CI](https://github.com/andy23512/tccode/actions/workflows/ci.yml/badge.svg)](https://github.com/andy23512/tccode/actions/workflows/ci.yml)
 
 An unofficial, experimental editor that allows you to edit the chord library of your CharaChorder device, similar to editing code in a code editor
@@ -24,6 +26,10 @@ This editor allows you to describe the chord library with a format similar to th
   - Syntax error and duplicated chords checking
   - Support popular keybindings (classic / emacs / vim)
 - Saving chords to CharaChorder device or file
+
+## Languages
+
+The interface is available in English, Traditional Chinese and Japanese. It follows your browser's language by default, and you can change it in Settings. The TCCL syntax error messages from the parser stay in English.
 
 ## Disclaimer
 

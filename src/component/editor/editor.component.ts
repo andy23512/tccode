@@ -1,3 +1,4 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import {
   Component,
   effect,
@@ -22,7 +23,7 @@ import { EditorStore } from '../../store/editor.store';
 import { SettingStore } from '../../store/setting.store';
 
 @Component({
-  imports: [FormsModule, MatIconModule, IconGuardPipe],
+  imports: [TranslatePipe, FormsModule, MatIconModule, IconGuardPipe],
   selector: 'app-editor',
   templateUrl: './editor.component.html',
   host: {
