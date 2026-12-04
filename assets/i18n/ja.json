@@ -1,0 +1,147 @@
+{
+  "common": {
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "start": "開始"
+  },
+  "toolbar": {
+    "settings": "設定",
+    "information": "情報",
+    "serialLog": "シリアルログ",
+    "abstractSyntaxTree": "抽象構文木",
+    "load": "読み込み",
+    "save": "保存",
+    "lock": "エディターをロック（読み取り専用）",
+    "unlock": "エディターのロックを解除"
+  },
+  "load": {
+    "fromDevice": "デバイスから読み込む",
+    "fromFile": "ファイルから読み込む",
+    "sample": "サンプル {{index}} を読み込む",
+    "fileInputAria": "このエディターに読み込む和音ライブラリのファイルを選択するためのファイル入力"
+  },
+  "save": {
+    "toDevice": "デバイスに保存",
+    "asTcclFile": "TCCL ファイルとして保存",
+    "errorBlocksSave": "エディターでエラーが検出されました。デバイスに保存する前に修正してください。"
+  },
+  "editor": {
+    "dropHint": "このファイルをエディターに読み込む"
+  },
+  "welcome": {
+    "title": "TanChord Code へようこそ！",
+    "intro": "TanChord Code（略して TC Code）は、コードエディターでコードを編集するように、CharaChorder デバイスの和音ライブラリを編集できる、非公式の実験的なエディターです。",
+    "backup": "データの損失を防ぐため、このツールを使う前に毎回、公式の CharaChorder デバイスマネージャーでデータをバックアップすることをおすすめします。",
+    "showAtStart": "起動時にこのダイアログを表示する"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "welcomeDialog": "ウェルカムダイアログ",
+    "showWelcomeAtStart": "起動時にウェルカムダイアログを表示する",
+    "autoConnect": "自動接続",
+    "autoConnectDescription": "デバイスへの保存・デバイスからの読み込み時に、対応するデバイスが 1 台だけ検出された場合は、そのデバイスに自動で接続する",
+    "keyBindings": "キーバインド",
+    "chordConflictDetection": "和音の競合検出",
+    "detectBopomofoConflicts": "注音和音との競合を検出する（TanChord 36 V2 レイアウト）"
+  },
+  "saveDevice": {
+    "title": "デバイスに保存",
+    "confirm": "保存する前に、適用される変更を確認し、公式のデバイスマネージャーで和音をバックアップ済みであることを確認してください。",
+    "added": "追加される和音",
+    "updated": "更新される和音",
+    "removed": "削除される和音",
+    "nothingToSave": "保存する内容はありません。エディターの和音ライブラリはデバイスのものと同じです。"
+  },
+  "abstractSyntaxTree": {
+    "title": "抽象構文木"
+  },
+  "serialLog": {
+    "title": "シリアルログ"
+  },
+  "message": {
+    "noKeyboardLayout": "キーボードレイアウトが選択されていません。",
+    "deviceCommunicationFailed": "デバイスとの通信に失敗しました。",
+    "loadFromDeviceNoLayout": "デバイスからの和音の読み込みに失敗しました。キーボードレイアウトが選択されていません。",
+    "deviceHasNoChords": "デバイスに和音がありません。",
+    "loadedFromDevice": "デバイスから和音を読み込みました。",
+    "fileEmpty": "ファイルが空です。",
+    "jsonNoChordList": "JSON からの和音の読み込みに失敗しました。ファイルに和音リストがありません。",
+    "jsonInvalid": "JSON からの和音の読み込みに失敗しました。ファイルが有効な和音のバックアップではありません。",
+    "jsonNoLayout": "JSON からの和音の読み込みに失敗しました。キーボードレイアウトが選択されていません。",
+    "jsonNoChords": "JSON ファイルに和音が含まれていません。",
+    "loadedFromJson": "JSON から和音を読み込みました。",
+    "loadedFromFile": "ファイルから和音を読み込みました。",
+    "loadedSample": "サンプルの和音を読み込みました。",
+    "savedToDevice": "デバイスに和音を保存しました。",
+    "saveToDeviceFailed": "デバイスへの和音の保存に失敗しました。"
+  },
+  "diagnostics": {
+    "duplicatedChordInput": "同じ和音入力パスを持つ和音が複数検出されました。",
+    "bopomofoChordConflict": "この和音は注音和音「{{chord}}」と競合しています。"
+  },
+  "hover": {
+    "actionCode": "操作コード {{code}}"
+  },
+  "information": {
+    "title": "情報",
+    "intro": {
+      "before": "このウェブサイト TanChord Code（略して TC Code）は、コードエディターでコードを編集するように、CharaChorder デバイスの和音ライブラリを編集できる、非公式の実験的なエディターです。ソースコードはこちらにあります："
+    },
+    "language": {
+      "title": "TCCL 言語",
+      "before": "このエディターでは、CharaChorder の公式ドキュメントに記載されている",
+      "notationLink": "和音表記",
+      "middle": "に似た形式で和音ライブラリを記述できます。この言語を TanChord Code Library 言語、略して TCCL と呼んでいます。この言語の文法を学びたい場合は、",
+      "referenceLink": "私のブログの言語リファレンス",
+      "after": "があります。",
+      "referenceUrl": "https://andy23512.github.io/blog-ja/tanchord-code-library-tccl-%E8%A8%80%E8%AA%9E%E3%83%AA%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9/"
+    },
+    "procedure": {
+      "title": "基本的な流れ",
+      "description": "このエディターの基本的な流れは、和音の読み込み、編集、保存の 3 つの部分からなります。"
+    },
+    "loading": {
+      "title": "和音の読み込み",
+      "description": "デバイス、公式デバイスマネージャーの JSON バックアップファイル、TCCL 形式の TCCL ファイルまたは TXT ファイル、または内蔵のサンプルから、既存の和音ライブラリを読み込めます。読み込んだ和音ライブラリは、エディターの内容の末尾に追加されます。"
+    },
+    "editing": {
+      "title": "和音の編集",
+      "description": "このエディターのメイン領域で、和音ライブラリを編集できます。一部のコードエディターのエラーチェックのように、重複した和音や構文エラーを検出するチェッカーが内蔵されています。"
+    },
+    "saving": {
+      "title": "和音の保存",
+      "description": "編集が終わったら、和音ライブラリをデバイスまたは TCCL ファイルに保存できます。"
+    },
+    "side": {
+      "title": "その他の機能"
+    },
+    "lock": {
+      "title": "エディターのロック",
+      "description": "エディターを読み取り専用にします。変更はせず、和音ライブラリを見て回りたいときに使います。"
+    },
+    "settings": {
+      "title": "設定",
+      "description": "このツールの設定を調整します。ウェルカムダイアログ、自動接続、エディターのキーバインド（classic / emacs / vim）、注音和音の競合検出などがあります。"
+    },
+    "serialLog": {
+      "title": "シリアルログ",
+      "description": "Web シリアルの入出力のログです。主にシリアルコマンドのデバッグ用です。"
+    },
+    "ast": {
+      "title": "抽象構文木",
+      "description": "エディターの内容の抽象構文木です。主に TCCL の文法、字句解析器、構文解析器のデバッグ用です。"
+    },
+    "disclaimers": {
+      "title": "免責事項",
+      "affiliation": {
+        "before": "このサイトは CharaChorder と提携・関連しておらず、CharaChorder から承認・支持を受けておらず、公式に関係するものでもありません。公式サイトはこちらです："
+      },
+      "storage": {
+        "before": "このツールでの和音ライブラリと設定は、お使いのブラウザーの ",
+        "after": " にのみ保存されます。このツールを通じて他の場所に送信されることはありません。"
+      }
+    }
+  }
+}
