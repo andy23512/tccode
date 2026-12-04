@@ -226,7 +226,7 @@ describe('TcclDiagnosticsAdapterService', () => {
     it.each([
       ['en', 'This chord conflicts with Bopomofo chord 「ㄅㄧ」.'],
       ['zh-TW', '這個和弦與注音和弦「ㄅㄧ」衝突。'],
-      ['ja', 'この和音は注音（ボポモフォ）の和音「ㄅㄧ」と競合しています。'],
+      ['ja', 'この和音は注音和音「ㄅㄧ」と競合しています。'],
     ])('writes a known error in %s', async (language, message) => {
       settings.set('uiLanguage', language as never);
       monacoMock.models = [makeModel('a')];
